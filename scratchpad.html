@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="nl">
+  <meta charset="utf-8">
+  <title>Scratchpad</title>
+  <script>
+    const pad = new URL('./node_modules/jscoq/examples/scratchpad.html', location.href);
+
+    pad.search = location.search;
+    pad.hash = location.hash;
+
+    if (!pad.searchParams.has('backend')) {
+      pad.searchParams.set('backend', 'wa');
+    }
+
+    location.replace(pad);
+  </script>
+</html>
