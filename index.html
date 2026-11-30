@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Programmaverificatie met Rocq</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body class="jscoq-main">
+    <div id="ide-wrapper" class="layout-flex goals-active">
+      <main id="code-wrapper">
+        <article id="document">
+          <h1>Programmaverificatie met Rocq</h1>
+          <p>
+            Welkom bij deze Rocq-workshop. Deze workshop is deels gebaseerd op het geweldige (en gratis!) boek
+            <a href="https://coq.vercel.app/ext/sf/lf/full/toc.html">Logical Foundations</a>. Mocht je
+            deze workshop nou interessant vinden, raad ik je zeker aan om deze te lezen.
+          </p>
+          <p>
+            Voordat we beginnen, is het belangrijk om eerst duidelijk te maken wat we hier gaan doen. Als
+            softwareontwikkelaars weten we allemaal dat het schrijven van betrouwbare software moeilijk is. Om het
+            schrijven van software wat makkelijker te maken gebruiken we verscheidenheid aan ontwikkelmethodes (agile,
+            scrum, extreme, waterfall, ...), design patterns (publish-subscribe, model-view-controller, visitor, ...) en
+            nog veel meer. Om hierna vertrouwen te krijgen in wat we geschreven hebben gebruiken we tests.
+          </p>
+          <p>
+            Er zijn verschillende manieren om software te testen, maar veruit het vaakst geven we (al dan niet
+            geautomatiseerd) wat invoer aan een programma en kijken we of het programma doet "wat het moet doen". In
+            deze workshop gaan we ons ook richten op het testen van software. We beginnen op de gebruikelijke manier met
+            het schrijven van wat simpele unit tests, maar gaan daarna formele verificatie gebruiken om te
+            <i>bewijzen</i> dat onze programma's het niet alleen doen voor de paar waardes die we getest hebben, maar
+            voor <i>iedere</i> mogelijke waarde.
+          </p>
+          <h3>Rocq</h3>
+          <p>
+            In deze workshop gebruiken we de bewijsassistent <a href="https://rocq-prover.org/">Rocq</a> (die voorheen
+            Coq heette). Dit is een computerprogramma waarmee je definities kunt maken, en wiskundige stellingen over
+            deze definities kunt bewijzen. Dit klint vrij abstract, maar we gaan snel zien hoe dit vertaald naar het
+            correct bewijzen van programma's. De keuze voor Rocq is grotendeels pragmatisch: het wordt het meest
+            gebruikt voor programmaverificatie, en de auteur heeft de meeste ervaring met Rocq.
+          </p>
+          <h2>Bediening</h2>
+          <p>
+            Rocq (en veel andere bewijsassistenten) zijn <i>interactief</i>. In plaats van dat je een programma
+            schrijft en deze in een keer draait, kun je stapsgewijs door het programma navigeren (vergelijkbaar met een
+            debugger). Om te voorkomen dat je constant je muis moet gebruiken zijn er wat shortcuts:
+          </p>
+          <p>
+            Met <kbd>Alt</kbd>+<kbd>↓</kbd> ga je een stap vooruit en met <kbd>Alt</kbd>+<kbd>↑</kbd> een stap terug.
+            Druk op <kbd>Alt</kbd>+<kbd>Enter</kbd> om het programma tot de cursor uit te voeren. Met <kbd>F1</kbd>
+            open je de snelhulp.
+          </p>
+          <p>
+            Probeer het: voer de onderstaande code uit door op <kbd>Alt</kbd>+<kbd>↓</kbd> te drukken en bekijk de
+            uitkomst rechtsonder. <b>Het is ook mogelijk om de code aan te passen!</b>
+          </p>
+          <textarea class="jscoq">Compute (24 + 18).</textarea>
+          <h2>Hoofdstukken</h2>
+          <ol></ol>
+        </article>
+      </main>
+    </div>
+    <script type="module" src="rocq.js"></script>
+  </body>
+</html>

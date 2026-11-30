@@ -1,0 +1,7 @@
+@import url('./node_modules/jscoq/dist/frontend/index.css');
+@import url('./node_modules/jscoq/frontend/classic/css/landing-page.css');
+
+#document ol li, #document footer { padding-block: .5rem; }
+#hide-panel { display: none !important; }
+#ide-wrapper #panel-wrapper { transition: none; }
+#ide-wrapper:not(.jscoq-ide)::after { content: ''; flex: 0 0 min(45%, 48em); }
