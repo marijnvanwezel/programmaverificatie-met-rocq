@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Programmeren in Rocq</title>
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body class="jscoq-main">
+    <div id="ide-wrapper" class="layout-flex goals-active">
+      <main id="code-wrapper">
+        <article id="document">
+          <h1>Programmeren in Rocq</h1>
+          <p>
+            In de basis is Rocq een functionele programmeertaal. In tegenstelling tot andere programmeertalen hebben
+            functies in een functionele programmeertaal geen <i>side-effects</i>: op efficiëntie na is alles wat we van
+            een functie hoeven hoe het inputs naar outputs vertaalt. In dit hoofdstuk gaan we kennis maken met Rocq
+            als functionele programmeertaal. We gaan nu nog niets bewijzen.
+          </p>
+          <p>
+            Hoewel Rocq zelf een functionele programmeertaal is, betekent dit absoluut niet dat Rocq uitsluitend
+            gebruikt kan worden om functionele programma's te bewijzen. Kijk bijvoorbeeld eens naar:
+          </p>
+          <ul>
+            <li>
+              <a href="https://vst.cs.princeton.edu/">VST</a>: project om C-programma's formeel te verifiëren.
+            </li>
+            <li>
+              <a href="https://compcert.org/">CompCert</a>: C-compiler geschreven en formeel geverifieerd in Rocq.
+            </li>
+            <li>
+              <a href="https://plv.mpi-sws.org/rustbelt/">RustBelt</a>: project om de veiligheid van Rust-programma's te
+              bewijzen.
+            </li>
+            <li>
+              <a href="https://iris-project.org/">Iris</a>: framework voor het formeel verifiëren van imperatieve en
+              concurrente programma's.
+            </li>
+          </ul>
+          <p>In deze workshop blijven we echter bij programma's direct geschreven in Rocq.</p>
+          <h2>Data, types en functies</h2>
+          <p>
+            Rocq heeft <i>geen</i> primitieve datatypes, zoals booleans of integers. Daartegenover biedt Rocq een
+            krachtig mechanisme om deze types zelf te definiëren. We gaan hier zo meer van zien. Natuurlijk beschikt de
+            standaardbibliotheek van Rocq wel over de veelgebruikte types als booleans, integers, lijsten en strings, 
+            maar zijn dit dus definities in de taal, en geen ingebakken primitieves.
+          </p>
+          <p>
+            Het klinkt misschien omslachtig dat basale dingen als booleans niet standaard in de taal zitten, echter
+            zorgt dit ervoor dat Rocq heel eenvoudig en eenduidig is. Die eenvoud is belangrijk als we later dingen
+            willen gaan bewijzen.
+          </p>
+          <h3>Dagen van de week</h3>
+          <p>
+            Om te zien hoe de datatypes in Rocq werken, gaan we zelf een nieuw datatype definiëren. Dit doen we in Rocq
+            met het keyword <span class="inlinecode">Inductive</span>. Met de onderstaande code maken we een nieuwe
+            datatype aan dat de dagen van de week als mogelijke waardes heeft:
+          </p>
+          <textarea class="jsrocq">Inductive day :=
+  | monday
+  | tuesday
+  | wednesday
+  | thursday
+  | friday
+  | saturday
+  | sunday.</textarea>
+          <p>
+            Het type dat we hebben gemaakt heet <span class="inlinecode">day</span>. In andere programmeertalen zou je
+            dit doen met een "enum". We gaan later echter zien dat inductieve definities in Rocq velen malen krachtiger.
+          </p>
+          <p>
+            We kunnen nu een functie maken die een waarde van <span class="inlinecode">day</span> neemt, en de
+            volgende dag teruggeeft. We kunnen functies definiëren met het keyword
+            <span class="inlinecode">Definition</span>:
+          </p>
+          <textarea class="jsrocq">Definition next_day (d : day) : day :=
+  match d with
+  | monday => tuesday
+  | tuesday => wednesday
+  | wednesday => thursday
+  | thursday => friday
+  | friday => saturday
+  | saturday => sunday
+  | sunday => monday
+  end.</textarea>
+          <p>
+            Met <span class="inlinecode">match</span> kunnen we pattern-matchen op een waarde. Aan de linkerkant van
+            iedere pijl staat hetgene waar we op willen matchen, en aan de rechterkant het resultaat. Rocq controleerd
+            automatisch of we alle mogelijk waardes afhandelen in een <span class="inlinecode">match</span>. We kunnen
+            nu de functie uitvoeren om te kijken of hij doet wat we willen. Dit kan met het keyword
+            <span class="inlinecode">Compute</span>:
+          </p>
+          <textarea class="jsrocq">Compute (next_day thursday).
+Compute (next_day (next_day thursday)).</textarea>
+          <p>
+            Als je met <kbd>Alt</kbd>+<kbd>↓</kbd> (of <kbd>⌥</kbd>+<kbd>↓</kbd> op MacOS) de bovenstaande code
+            uitvoert, zie je dat rechtsonder het resultaat wordt afgedrukt.
+          </p>
+          <p>
+            Zoals afgesproken gaan we ook enkele tests schrijven. Dit doen we met het keyword
+            <span class="inlinecode">Goal</span>:
+          </p>
+          <textarea class="jsrocq">Goal next_day (next_day sunday) = tuesday.</textarea>
+          <p>
+            Als je deze code uitvoert zul je rechtsboven het volgende zien:
+          </p>
+          <textarea disabled rows="3">1 goal
+  __________________________________________________________
+  next_day (next_day sunday) = tuesday</textarea>
+          <p>
+            Rocq vraagt ons nu om te laten zien dat <span class="inlinecode">next_day (next_day sunday)</span>
+            daadwerkelijk gelijk is aan <span class="inlinecode">tuesday</span>. Dit kan gelukkig heel makkelijk:
+          </p>
+          <textarea class="jsrocq">Proof. simpl. reflexivity. Qed.</textarea>
+          <p>
+            Je ziet nu in het scherm de tekst "No more goals.". Dit houdt in dat de test geslaagd is! De syntax ziet er
+            nu misschien wat vreemd uit, maar hopelijk wordt deze later in de workshop duidelijker. Voor nu kun je de
+            details negeren. Simpel gezegd komt het erop neer dat je dit stukje code "uitvoert" en controleert of beide
+            waardes aan elkaar gelijk zijn.
+          </p>
+          <h3>Booleans</h3>
+          <p>
+            Zoals gezegd heeft Rocq geen ingebakken booleans. In deze sectie gaan we deze <i>zelf</i> definiëren! Laten
+            we beginnen met het maken van een nieuw datatype <span class="inlinecode">bool</span>:
+          </p>
+          <textarea class="jsrocq">Inductive bool :=
+  | true
+  | false.</textarea>
+          <p>
+            Een boolean heeft twee mogelijke waardes: <span class="inlinecode">true</span> en
+            <span class="inlinecode">false</span>. Op zichzelf betekenen deze waardes niet veel. We hebben namelijk nog
+            geen functies gemaakt die iets met <span class="inlinecode">bool</span> doen. Laten we zelf een
+            <span class="inlinecode">not</span> functie definiëren:
+          </p>
+          <textarea class="jsrocq">Definition not (b : bool) : bool :=
+  match b with
+  | true => false
+  | false => true
+  end.</textarea>
+          <p>
+            We kunnen ook de gebruikelijke boolean operators definiëren:
+          </p>
+          <textarea class="jsrocq">Definition and (b1 b2 : bool) : bool :=
+  match b1 with
+  | true => b2
+  | false => false
+  end.
+
+Definition or (b1 b2 : bool) : bool :=
+  match b1 with
+  | true => true
+  | false => b2
+  end.</textarea>
+          <p>
+            Om dingen leesbaarder te maken kun je in Rocq nieuwe notatie toevoegen:
+          </p>
+          <textarea class="jsrocq">Notation "x && y" := (and x y).
+Notation "x || y" := (or x y).</textarea>
+          <p>
+            Laten we deze functies nu testen, vergelijkbaar met wat we hierboven al hebben gedaan.
+          </p>
+          <textarea class="jsrocq">Compute (true && not false).
+Compute (true && false || (not (not false))).
+
+Goal false || false = false.
+Proof. simpl. reflexivity. Qed.
+Goal false || true = true.
+Proof. simpl. reflexivity. Qed.
+Goal true || false = true.
+Proof. simpl. reflexivity. Qed.
+Goal true || true = true.
+Proof. simpl. reflexivity. Qed.</textarea>
+          <p>
+            Nu is het tijd om <i>zelf</i> een functie te schrijven. Met het <span class="inlinecode">Admitted</span>
+            keyword kun je een bewijs of definitie leeg laten, en er zo later op terug komen. Jouw taak is om de
+            <span class="inlinecode">Admitted</span> in de onderstaande code weg te halen, en ervoor te zorgen dat Rocq
+            de code accepteerd. <b>Je kunt de code hieronder direct in de browser aanpassen.</b>
+          </p>
+          <textarea class="jsrocq">Definition not_and (b1 b2 : bool) : bool
+  . (* HIER INVULLEN (vervang de punt door `:=`) *)
+  Admitted.
+
+Goal not_and false false = true.
+Proof. (* HIER INVULLEN *) Admitted.
+Goal not_and false true = true.
+Proof. (* HIER INVULLEN *) Admitted.
+Goal not_and true false = true.
+Proof. (* HIER INVULLEN *) Admitted.
+Goal not_and true true = false.
+Proof. (* HIER INVULLEN *) Admitted.</textarea>
+          <h2>Recursieve definities</h2>
+          <p>
+            Tot dusver hebben we alleen niet-recursieve functies gezien. Sterker nog, het was met de datatypes die we
+            hierboven hebben gemaakt niet eens <i>mogelijk</i> om een recursieve functie te maken. Dit komt omdat alle
+            datatypes die we tot nu toe hebben gemaakt <i>eindig</i> zijn. Er zijn bijvoorbeeld maar zeven mogelijke
+            waardes voor <span class="inlinecode">day</span> en twee voor <span class="inlinecode">bool</span>. Een
+            voorbeeld van een oneindig datatype zijn de natuurlijke getallen, maar hoe moeten we die definiëren? We
+            kunnnen onmogelijk alle waardes enumereren in het datatype.
+          </p>
+          <p>
+            <i>
+              Om ervoor te zorgen dat onze definitie van getallen niet conflicteerd met de definitie van getallen in de
+              standaardbibliotheek gebruiken we een module. Dit doen we met het keyword
+              <span class="inlinecode">Module</span>.
+            </i>
+          </p>
+          <textarea class="jsrocq">Module NatWorkshop.</textarea>
+          <p>
+            Voordat we het datatype maken, moeten we duidelijk hebben wat natuurlijke getallen zijn en hoe we deze
+            willen representeren. Natuurlijke getallen zijn alle gehele getallen, beginnende bij nul. Er zijn veel
+            manieren om zulke getallen te representeren, zoals met decimale notatie (base 10), waarbij getallen gevormd
+            worden uit de cijfers 1 tot en met 9. Andere representaties zijn ook mogelijk, zoals hexadecimaal (base 16),
+            octaal (base 8) en binair (base 2). De representatie in Rocq is echter nog simpeler dan dat: unair (base 1).
+            Ook dit systeem zul je ooit gezien hebben; we gebruiken het namelijk om te turven! We kunnen unaire getallen
+            representeren met twee waardes, die we vanaf nu "constructoren" gaan noemen: de constructor
+            <span class="inlinecode">O</span> representeert het getal nul, en de constructor
+            <span class="inlinecode">S</span> representeert de "successor", oftewel opvolger van een getal. De successor
+            neemt een ander getal als parameter. Het volledige datatype ziet er zo uit:
+          </p>
+          <textarea class="jsrocq">Inductive nat :=
+  | O
+  | S (n : nat).</textarea>
+          <p>
+            We kunnen nu 0 representeren met <span class="inlinecode">O</span>, 1 met
+            <span class="inlinecode">S O</span>, 2 met <span class="inlinecode">S (S O)</span>, enzovoorts.
+          </p>
+          <p>
+            Informeel zeg je met deze definitie het volgende:
+          </p>
+          <ul>
+            <li><span class="inlinecode">O</span> behoort tot het type <span class="inlinecode">nat</span>.</li>
+            <li>
+              Als <span class="inlinecode">n</span> tot het type <span class="inlinecode">nat</span> behoort, dan
+              behoort <span class="inlinecode">S n</span> ook tot het type <span class="inlinecode">nat</span>.
+            </li>
+            <li>Geen andere waardes behoren tot het type <span class="inlinecode">nat</span>.</li>
+          </ul>
+          <p>
+            Om duidelijk te zijn, hebben we nu alleen een <b>representatie</b> van natuurlijke getallen gemaakt. Een
+            manier om ze op te schrijven. De namen <span class="inlinecode">O</span> en
+            <span class="inlinecode">S</span> zijn arbitrair (we hadden het net zo goed
+            <span class="inlinecode">nul</span> en <span class="inlinecode">plus_een</span> kunnen noemen). Op dit
+            moment hebben deze constructoren geen speciale betekenis. We kunnen een betekenis toekennen aan deze
+            constructoren door functies te definiëren die iets doen met de constructoren.
+          </p>
+          <p>
+            Met het keyword <span class="inlinecode">End</span> sluiten we onze module weer af.
+          </p>
+          <textarea class="jsrocq">End NatWorkshop.</textarea>
+          <p>
+            Omdat natuurlijke getallen zo vaak voorkomen, biedt Rocq speciale notatie om getallen gemakkelijker op te
+            schrijven. In plaats van dat we unaire notatie moeten gebruiken, kunnen we getallen in hun decimale formaat
+            typen:
+          </p>
+          <textarea class="jsrocq">Compute 10.</textarea>
+          <p>
+            Laten we nu beginnen met een functie om twee getallen bij elkaar op te tellen. Omdat dit een recursieve
+            functie gaat worden, gebruiken we hiervoor een nieuw keyword: <span class="inlinecode">Fixpoint</span>.
+          </p>
+          <textarea class="jsrocq">Fixpoint plus (n m : nat) :=
+  match m with
+  | O => n
+  | S m' => S (plus n m')
+  end.</textarea>
+            <p>
+              Deze functie pelt als het ware alle <span class="inlinecode">S</span> constructoren van het
+              rechterargument af, en "plakt" deze voor het linkerargument. Neem bijvoorbeeld
+              <span class="inlinecode">plus 1 2</span>, oftewel <span class="inlinecode">plus (S O) (S (S O))</span>.
+              Als we iedere stap de functie expliciet opschrijven krijgen we:
+            </p>
+            <ul>
+              <li><span class="inlinecode">plus (S O) (S (S O))</span></li>
+              <li><span class="inlinecode">S (plus (S O) (S O))</span></li>
+              <li><span class="inlinecode">S (S (plus (S O) O))</span></li>
+              <li><span class="inlinecode">S (S (S O)) (* oftewel 3 *)</span></li>
+            </ul>
+            <textarea class="jsrocq">Compute (plus 1 2).</textarea>
+            <p>
+              Rocq geeft ons hetzelfde resultaat, gelukkig! Probeer nu zelf eens een recursieve functie te definiëren.
+              Vul de onderstaande definitie aan, en zorg ervoor dat alle tests slagen.
+            </p>
+            <textarea class="jsrocq">Fixpoint multiply (n m : nat) : nat
+  . (* HIER INVULLEN (vervang de punt door `:=`) *)
+  Admitted.
+
+Compute (multiply 3 2).
+Compute (multiply 5 6).
+
+Goal multiply 0 0 = 0.
+Proof. (* HIER INVULLEN *) Admitted.
+Goal multiply 5 0 = 0.
+Proof. (* HIER INVULLEN *) Admitted.
+Goal multiply 0 5 = 0.
+Proof. (* HIER INVULLEN *) Admitted.
+Goal multiply 2 3 = 6.
+Proof. (* HIER INVULLEN *) Admitted.
+Goal multiply 7 3 = 21.
+Proof. (* HIER INVULLEN *) Admitted.</textarea>
+            <a href="/02-proving-a-property.html">→ Hoofdstuk 2: Een eigenschap bewijzen.</a>
+        </article>
+      </main>
+    </div>
+    <script type="module" src="rocq.js"></script>
+  </body>
+</html>

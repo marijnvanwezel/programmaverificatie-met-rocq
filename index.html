@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Programmaverificatie met Rocq</title>
+    <title>Programmaverificatie in Rocq</title>
     <link rel="icon" type="image/png" href="./favicon.png">
     <link rel="stylesheet" href="./style.css">
   </head>
@@ -11,41 +11,38 @@
     <div id="ide-wrapper" class="layout-flex goals-active">
       <main id="code-wrapper">
         <article id="document">
-          <h1>Programmaverificatie met Rocq</h1>
+          <h1>Programmaverificatie in Rocq</h1>
           <p>
-            Welkom bij deze workshop over programmaverificatie met Rocq. Deze workshop is deels gebaseerd op het
-            geweldige (en gratis!) boek
-            <a href="https://coq.vercel.app/ext/sf/lf/full/toc.html">Logical Foundations</a>. Mocht je deze workshop nou
-            interessant vinden, raad ik je zeker aan om deze te lezen.
+            Welkom bij deze workshop over programmaverificatie in Rocq. De workshop is gebaseerd op het geweldige (en
+            gratis!) boek <a href="https://coq.vercel.app/ext/sf/lf/full/toc.html">Logical Foundations</a>.
           </p>
           <p>
-            Voordat we beginnen, is het belangrijk om eerst duidelijk te maken wat we hier gaan doen. Als
-            softwareontwikkelaars weten we allemaal dat het schrijven van betrouwbare software moeilijk is. Om het
-            schrijven van software wat makkelijker te maken gebruiken we verscheidenheid aan ontwikkelmethodes (agile,
-            scrum, extreme, waterfall, ...), design patterns (publish-subscribe, model-view-controller, visitor, ...) en
-            nog veel meer. Om hierna vertrouwen te krijgen in wat we geschreven hebben gebruiken we tests.
+            Voordat we beginnen is het belangrijk om eerst duidelijk te maken wat we gaan doen. Als
+            softwareontwikkelaars weten we allemaal dat het schrijven van betrouwbare software moeilijk is. Om meer
+            vertrouwen te krijgen in onze code gebruiken we tests.
           </p>
           <p>
             Er zijn verschillende manieren om software te testen, maar veruit het vaakst geven we (al dan niet
             geautomatiseerd) wat invoer aan een programma en kijken we of het programma doet "wat het moet doen". In
             deze workshop gaan we ons ook richten op het testen van software. We beginnen op de gebruikelijke manier met
             het schrijven van wat simpele unit tests, maar gaan daarna formele verificatie gebruiken om te
-            <i>bewijzen</i> dat onze programma's het niet alleen doen voor de paar waardes die we getest hebben, maar
-            voor <i>iedere</i> mogelijke waarde.
+            <i>bewijzen</i> dat onze programma's het niet alleen doen voor de waardes die we getest hebben, maar voor
+            <i>iedere</i> mogelijke waarde. Ook als dat er oneindig veel zijn.
           </p>
           <h2>Wat is Rocq?</h2>
           <p>
-            In deze workshop gebruiken we de bewijsassistent <a href="https://rocq-prover.org/">Rocq</a> (die voorheen
-            Coq heette). Dit is een computerprogramma waarmee je definities kunt maken, en wiskundige stellingen over
-            deze definities kunt bewijzen. Dit klint vrij abstract, maar we gaan snel zien hoe dit vertaald naar het
-            correct bewijzen van programma's. De keuze voor Rocq is grotendeels pragmatisch: het wordt het meest
-            gebruikt voor programmaverificatie, en de auteur heeft de meeste ervaring met Rocq.
+            In deze workshop gebruiken we <a href="https://rocq-prover.org/">Rocq</a>. Simpel gezien is dit een
+            programma waarmee je definities kunt maken, en eigenschappen over deze definities kunt bewijzen. Dit klint
+            vrij abstract, maar we gaan snel zien hoe dit vertaald naar het bewijzen van programma's. De keuze voor Rocq
+            is grotendeels pragmatisch: het wordt het meest gebruikt voor programmaverificatie, en de auteur heeft
+            er het meeste ervaring mee.
           </p>
-          <h2>Bediening</h2>
+          <h2>Rocq gebruiken</h2>
           <p>
-            Rocq (en veel andere bewijsassistenten) zijn <i>interactief</i>. In plaats van dat je een programma
-            schrijft en deze in een keer draait, kun je stapsgewijs door het programma navigeren (vergelijkbaar met een
-            debugger). Om te voorkomen dat je constant je muis moet gebruiken zijn er wat shortcuts:
+            In tegenstelling tot een gewone programmeertaal is Rocq <i>interactief</i>. In plaats van dat je een
+            programma schrijft en deze in een keer draait, kun je stapsgewijs door het programma navigeren
+            (vergelijkbaar met een debugger). Om te voorkomen dat je constant een muis moet gebruiken zijn er wat
+            sneltoetsen:
           </p>
           <p>
             Met <kbd>Alt</kbd>+<kbd>↓</kbd> ga je een stap vooruit en met <kbd>Alt</kbd>+<kbd>↑</kbd> een stap terug.
@@ -57,8 +54,20 @@
             uitkomst rechtsonder. <b>Het is ook mogelijk om de code aan te passen!</b>
           </p>
           <textarea class="jsrocq">Compute (24 + 18).</textarea>
+          <p>
+            Voor deze workshop draaien we Rocq in de browser. Het is ook mogelijk om Rocq op je computer te installeren.
+            Zie <a href="https://rocq-prover.org/install">hier</a> voor meer informatie.
+          </p>
           <h2>Hoofdstukken</h2>
-          <ol></ol>
+          <ol>
+            <li><a href="/01-programming-in-rocq.html">Programmeren in Rocq</a></li>
+            <li><a href="/02-proving-a-property.html">Een eigenschap bewijzen</a></li>
+            <!-- <li><a href="/03-natural-numbers-and-induction.html">Inductie</a></li>
+            <li><a href="/04-lists-and-tuples.html">Lijsten en tuples</a></li>
+            <li><a href="/05-polymorphism.html">Polymorfisme</a></li>
+            <li><a href="/06-tactics.html">Geavanceerde tactieken</a></li>
+            <li><a href="/07-proofterms.html">Bewijstermen</a></li> -->
+          </ol>
         </article>
       </main>
     </div>

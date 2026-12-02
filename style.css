@@ -5,3 +5,5 @@
 #hide-panel { display: none !important; }
 #ide-wrapper #panel-wrapper { transition: none; }
 #ide-wrapper:not(.jscoq-ide)::after { content: ''; flex: 0 0 min(45%, 48em); }
+
+.inlinecode { font-family: monospace; }

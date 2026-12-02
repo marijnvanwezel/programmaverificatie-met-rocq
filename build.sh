@@ -9,12 +9,10 @@ trap 'rm -f "$archive"' EXIT
 curl -fsSL --retry 3 "https://registry.npmjs.org/jscoq/-/jscoq-0.17.1.tgz" -o "$archive"
 echo "34e417ce5130f8bbaa937b29c07c623a0a283a52e0ec96d9bc4a722990ff16f7  $archive" | sha256sum -c -
 
-mkdir -p "dist/node_modules/jscoq/docs"
+mkdir -p "dist/node_modules/jscoq"
 tar -xzf "$archive" --strip-components=1 -C "dist/node_modules/jscoq" package/{backend,coq-pkgs,dist,dist-webpack,examples/scratchpad.html,frontend,jscoq.js}
 
-mkdir -p dist/node_modules/jscoq/docs
-cp quick-help.html dist/node_modules/jscoq/docs/
-cp index.html scratchpad.html style.css rocq.js dist/
+bash copy.sh
 
 wasm_lib() {
   local pkg=$1 version=$2 sum=$3
